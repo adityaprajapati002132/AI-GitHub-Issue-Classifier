@@ -1,0 +1,49 @@
+name: Classifier checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_live:
+        description: Run Jev on synthetic test cases using TypeSafe credits
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -m "not live"
+      - run: node --test tests/demo.test.cjs
+  live:
+    needs: offline
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.run_live &&
+      github.actor == github.repository_owner &&
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - name: Run a synthetic smoke evaluation
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          GHTRIAGE_DATASET: tests/example-issues.jsonl
+        run: ghtriage eval --limit 15
