@@ -4,7 +4,7 @@
 
 ![IssueLens walkthrough showing the form, a video timestamp bug and a request for more detail](docs/demo.gif)
 
-**[Try the live demo](https://issuelens-qa-triage.miniaturefruit512.chatgpt.site)** · [Windows setup guide](START-HERE.md) · [Model and tests](MODEL.md)
+[Demo walkthrough](docs/demo.gif) · [Windows setup guide](START-HERE.md) · [Model and tests](MODEL.md)
 
 ## Features
 

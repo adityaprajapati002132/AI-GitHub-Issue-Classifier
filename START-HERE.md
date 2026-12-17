@@ -1,6 +1,6 @@
 # IssueLens setup | Windows 11
 
-**[Public demo kholo](https://issuelens-qa-triage.miniaturefruit512.chatgpt.site)**. Example select karo, ya English mein issue likh kar **Classify issue** dabao. Local testing ke liye ZIP extract karke `docs/index.html` par double-click karo. Iske liye Python ya API key ki zarurat nahi hai.
+Browser demo ke liye docs/index.html kholo. Example select karo, ya English mein issue likh kar **Classify issue** dabao. Local testing ke liye ZIP extract karke `docs/index.html` par double-click karo. Iske liye Python ya API key ki zarurat nahi hai.
 
 **Quick test**
 
@@ -10,32 +10,16 @@
 
 Pehle jo percentage dikhta tha woh ek model score tha. Real GitHub issues par accuracy measure nahi hui hai. Ab tumhe matching words aur review tips dikhenge. Example ka title edit karne par original sample description khud clear hoti hai. Apni likhi hui description clear karne ke liye **Clear** dabao.
 
-## 1. New GitHub repository banana aur source upload karna
+## 1. GitHub upload
 
-1. [Git for Windows](https://git-scm.com/download/win), [GitHub CLI](https://cli.github.com/) aur [Python](https://www.python.org/downloads/windows/) install karo. Publisher ke liye Python 3.10+ use karo. Terminal dobara kholo.
-2. ZIP extract karo. Usi folder mein jao jahan `publish.py`, `README.md` aur `docs` dikhte hain. File Explorer ke address bar mein `powershell` likho, phir Enter dabao.
-3. Pehle ye check karo.
+Existing repo mein README.md, START-HERE.md aur publish.py replace karo. Code tab par docs/index.html verify karo. Existing repo ke liye publish.py run karne ki zarurat nahi hai.
 
-```powershell
-git --version
-gh --version
-py --version
-```
+## 2. Deploy on Vercel
 
-4. Nayi PUBLIC repo banana chahte ho toh ye command chalao. Pehle GitHub website par repository banane ki zarurat nahi hai.
-
-```powershell
-py publish.py
-```
-
-5. Agar login prompt aaye toh official GitHub window mein sign in karo. Browser authorization code sirf GitHub mein enter karna. Chat, README ya issue mein password, token ya API key mat dena.
-6. Repository name ke liye Enter dabao. Default naam `AI-GitHub-Issue-Classifier` hai. Agar ye pehle se hai toh koi aur naya naam daalo.
-7. Screen par account, repo URL aur file list check karo. Files internet par public ho jayengi. Sahi hai toh `PUBLISH` type karo aur Enter dabao. Cancel karne ke liye Enter dabao.
-8. Script local Git commit banayegi, GitHub CLI se nayi public repo create karegi, code push karegi aur remote commit check karegi. Account ka GitHub no-reply address local repo ke liye use hoga. Live demo README aur About mein linked rahega. GitHub ke Actions tab mein checks dekho.
-
-## 2. GitHub Pages ka extra link
-
-Live demo ka existing link use kar sakte ho. Apne username wala link chahiye toh repository mein **Settings → Pages → Build and deployment** kholo. Source mein **Deploy from a branch**, branch mein **main** aur folder mein **/docs** select karke Save karo. Pages deployment complete hone par **Visit site** se correct URL copy karo. URL usually `https://YOUR-USERNAME.github.io/AI-GitHub-Issue-Classifier/` hota hai. Agar repo ka naam badla hai toh URL bhi badlega. About ke gear icon mein Website field aur README ka demo link update kar sakte ho.
+1. [Vercel](https://vercel.com/new) par GitHub se login karke AI-GitHub-Issue-Classifier import karo.
+2. Root Directory mein docs select karo. Framework Preset Other rakho. Build Command override on karke blank chhodo. Output Directory default rakho.
+3. Deploy karo. Production URL ko private window mein test karo.
+4. GitHub About ke Website field mein production URL paste karo. README mein Demo walkthrough ke link ki jagah live URL lagao.
 
 ## 3. Bina API key GitHub test
 
