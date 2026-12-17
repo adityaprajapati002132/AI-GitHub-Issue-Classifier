@@ -4,7 +4,7 @@
 
 ![IssueLens walkthrough showing the form, a video timestamp bug and a request for more detail](docs/demo.gif)
 
-[Demo walkthrough](docs/demo.gif) · [Windows setup guide](START-HERE.md) · [Model and tests](MODEL.md)
+**[Try the live demo](https://ai-git-hub-issue-classifier.vercel.app)** · [Windows setup guide](START-HERE.md) · [Model and tests](MODEL.md)
 
 ## Features
 

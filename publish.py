@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
+DEMO = "https://ai-git-hub-issue-classifier.vercel.app"
 FOLDERS = (".github/workflows", "config", "docs", "evals/fixtures", "src/ghtriage", "tests", "tools")
 SINGLE = (".gitignore", ".env.example", "LICENSE", "README.md", "MODEL.md", "START-HERE.md", "pyproject.toml",
           "evals/thresholds.json", "publish.py")
@@ -74,12 +75,12 @@ def main():
         sys.exit("Staged files differ from the preview. Review git status before proceeding.")
     run("git","commit","-m","Add IssueLens demo, model training, Jev triage and tests")
     run("gh","repo","create",project,"--public","--source=.","--remote=origin","--push",
-        "--description","GitHub issue classification with a local text model and optional Jev automation.")
+        "--homepage",DEMO,"--description","GitHub issue classification with a local text model and optional Jev automation.")
     remote=run("git","ls-remote","origin","refs/heads/main",output=True)
     if remote.split()[:1]!=[run("git","rev-parse","HEAD",output=True)]:
         sys.exit("Could not confirm the remote commit. Check the Code tab.")
     print("Published and verified: https://github.com/"+project)
-    print("See START-HERE.md for Vercel setup.")
+    print("Live demo: "+DEMO)
 if __name__=="__main__":
     try:
         main()

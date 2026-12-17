@@ -1,51 +1,101 @@
-# IssueLens setup | Windows 11
+# IssueLens setup and deployment
 
-Browser demo ke liye docs/index.html kholo. Example select karo, ya English mein issue likh kar **Classify issue** dabao. Local testing ke liye ZIP extract karke `docs/index.html` par double-click karo. Iske liye Python ya API key ki zarurat nahi hai.
+[Open the live demo](https://ai-git-hub-issue-classifier.vercel.app) · [View the walkthrough](docs/demo.gif) · [Read the project overview](README.md)
 
-**Quick test**
+IssueLens runs in your browser. You can classify an issue without signing in, installing Python or entering an API key.
 
-1. Title mein `Alex Smith` likho aur **Classify issue** dabao. **Needs more detail** aayega.
-2. Ab `Login failed` likho. **Bug report** aur matching words dikhenge.
-3. `Add dark mode` se **Feature request** aur `How do I enable dark mode?` se **Question** aana chahiye.
+## Try the classifier
 
-Pehle jo percentage dikhta tha woh ek model score tha. Real GitHub issues par accuracy measure nahi hui hai. Ab tumhe matching words aur review tips dikhenge. Example ka title edit karne par original sample description khud clear hoti hai. Apni likhi hui description clear karne ke liye **Clear** dabao.
+1. Enter an English title such as **Login failed**.
+2. Add a description if you have more context. Include what you expected and what happened instead.
+3. Select **Classify issue**. Review the suggested labels and matching words before copying the result.
+4. Select **Clear** before testing another report.
 
-## 1. GitHub upload
+| Example title | Expected result |
+| --- | --- |
+| Video timestamps are wrong after export | Bug report |
+| Add dark mode to the dashboard | Feature request |
+| How do I export a CSV file? | Question |
+| Alex Smith | Needs more detail |
 
-Existing repo mein README.md, START-HERE.md aur publish.py replace karo. Code tab par docs/index.html verify karo. Existing repo ke liye publish.py run karne ki zarurat nahi hai.
+The model uses synthetic training examples. Its accuracy on real GitHub issues has not been measured. See [Model and evaluation](MODEL.md) for training instructions and test coverage.
 
-## 2. Deploy on Vercel
+## Run locally on Windows
 
-1. [Vercel](https://vercel.com/new) par GitHub se login karke AI-GitHub-Issue-Classifier import karo.
-2. Root Directory mein docs select karo. Framework Preset Other rakho. Build Command override on karke blank chhodo. Output Directory default rakho.
-3. Deploy karo. Production URL ko private window mein test karo.
-4. GitHub About ke Website field mein production URL paste karo. README mein Demo walkthrough ke link ki jagah live URL lagao.
+1. Download the repository ZIP and select **Extract All** in File Explorer.
+2. Open the extracted folder, then open **docs**.
+3. Double-click **index.html**. Keep the other files in the same folder so the browser can load the model, scripts and styles.
 
-## 3. Bina API key GitHub test
+## Deploy to Vercel
 
-Apne personal repo mein Issues aur Actions enabled rakho. **Issues → New issue** mein khud ek example open karo.
+The website lives in the `docs` folder. The Python files in the repository root support training and optional automation.
 
-- Title — Video timestamps are wrong after export
-- Description — The exported annotation starts at 00:03. The actual action starts at 00:05.
+1. Confirm that `docs/index.html`, `docs/model.js`, `docs/engine.js`, `docs/app.js`, `docs/app.css` and `docs/mark.svg` are on the production branch.
+2. For a new deployment, [import the GitHub repository into Vercel](https://vercel.com/new). For an existing project, open **Settings → Build and Deployment**.
+3. Set the following options. Select the root directory first, then check the framework preset.
 
-**Actions → Jev issue triage → latest run → Summary** mein model prediction dekho. Without a key, workflow sirf summary banata hai. Public demo dekhne ke liye kisi ko issue kholna zaroori nahi hai.
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root Directory | `docs` |
+| Framework Preset | Other |
+| Build Command | Enable Override and leave the field empty |
+| Output Directory | Leave Override off |
+| Install Command | Leave Override off |
+| Development Command | Leave Override off |
+| Environment Variables | None required for the browser demo |
 
-## 4. Original Jev integration optional hai
+4. Select **Deploy** for a new project. For an existing project, save the changes, open **Deployments** and select **Redeploy** from the deployment menu.
+5. When the production deployment shows **Ready**, open the production domain in a private browser window. Test both a valid issue and a name alone.
+6. Copy the production URL into the repository’s **About → Website** field and the live demo link in `README.md`. Use the production domain so the link stays consistent across releases.
 
-1. [TypeSafe Console](https://console.typesafe.ai/) par usage aur price check karke key generate karo. Issue text TypeSafe par process hoga, isliye confidential data use mat karna.
-2. Repo mein **Settings → Secrets and variables → Actions → Secrets → New repository secret**. Name `TYPESAFE_API_KEY` rakho. Value mein actual key paste karke save karo. GitHub token khud issue karta hai.
-3. Apne account se naya test issue kholo. Normal mode mein AI issue par suggestion comment karega. Low confidence ya input guard ke kaaran labels ya comment ruk sakte hain.
-4. Automatic labels ke liye pehle **Actions → Jev issue triage → Run workflow → preview-labels** chalao. List review karne ke baad **create-labels** chalao.
-5. **Settings → Secrets and variables → Actions → Variables** mein `JEV_TRIAGE_MODE` variable banao aur value `apply` rakho. Ab naya issue kholo. Sirf eligible existing labels apply honge. Wapas suggestions ke liye `comment` rakho. `dry-run` mein API calls hoti hain, changes nahi hote.
-6. Categories ke liye `config/default.json` ka `areas` object edit karo. Workflow repo name khud set karta hai. Browser model alag hai. Uski categories badalne ke liye `tools/train_demo.py` edit aur rerun karo, phir `docs/model.js` commit karo.
+### Alternative hosting with GitHub Pages
 
-## 5. Error aaye toh
+Open **Settings → Pages** in the repository. Choose **Deploy from a branch**, select `main` and `/docs`, then save. Once deployment finishes, select **Visit site** to check the published URL.
 
-- **Incorrect account** — PUBLISH se pehle cancel karo. `gh auth switch` ya `gh auth login --web --git-protocol https --scopes workflow` se intended account choose karo.
-- **Workflow permission error** — `gh auth refresh -h github.com -s workflow` chalao. Sirf apne account ko authorize karo.
-- **Push ruk gaya** — `git status` aur `git remote -v` check karo. Agar origin correct repo par hai aur commit ready hai toh `git push -u origin main` chalao. Agar remote add nahi hua aur GitHub pe nayi empty repo ban gayi hai toh pehle `git remote add origin https://github.com/YOUR-USERNAME/AI-GitHub-Issue-Classifier.git` chalao, apna username aur correct repo name daal kar. Agar remote repo bani hi nahi toh `gh repo create AI-GitHub-Issue-Classifier --public --source=. --remote=origin --push` use kar sakte ho. Force push mat karo.
-- **Existing Git repo** — Fresh copy ko kisi doosri non-Git directory mein extract karo. Existing project ke andar publisher run mat karo.
-- **No output** — Personal owner ne khud issue open ya reopen kiya hai ya nahi, Actions enabled hai ya nahi, aur default branch mein .github/workflows hai ya nahi, ye check karo.
-- **Pages 404** — Confirm karo `main` branch par `docs/index.html` hai, Pages folder `/docs` hai aur deployment complete hua hai.
+## Optional GitHub automation
 
-[GitHub CLI reference](https://cli.github.com/manual/gh_repo_create) · [GitHub Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+The browser demo works independently of GitHub Actions. To enable automation, check that these files are present on the default branch.
+
+- `.github/workflows/evals.yml` runs project checks.
+- `.github/workflows/triage.yml` handles issue triage.
+
+Enable Issues and Actions in the repository. As the personal repository owner, open a test issue titled **Video timestamps are wrong after export**. In the description, explain that the annotation begins at 00:05 but the exported label begins at 00:03.
+
+Open **Actions → Jev issue triage** and select the latest run. Without a TypeSafe key, the local classifier writes a summary and leaves the issue unchanged.
+
+### Enable Jev
+
+1. Review pricing in the [TypeSafe Console](https://console.typesafe.ai/). Jev sends issue text to the provider and may incur charges. Use nonconfidential examples.
+2. Open **Settings → Secrets and variables → Actions**. Add a repository secret named `TYPESAFE_API_KEY`. Never commit credentials or include them in browser assets.
+3. Open a new test issue. The default mode can post a suggestion when the input and confidence checks pass.
+4. To prepare labels, open **Actions → Jev issue triage → Run workflow**. Run `preview-labels`, review the list, then run `create-labels`.
+5. Set the Actions variable `JEV_TRIAGE_MODE` to `apply` to apply eligible existing labels. Use `comment` for suggestions or `dry-run` to avoid issue changes. Dry runs can still incur API charges.
+
+Edit the `areas` object in `config/default.json` to change Jev categories. For browser categories, update the training data and matching rules, regenerate the model and rerun the tests described in [MODEL.md](MODEL.md).
+
+## Optional publisher for a new repository
+
+Skip this section if your repository already exists. The publisher creates a new public GitHub repository from a fresh extraction.
+
+Install [Git for Windows](https://git-scm.com/install/windows), [GitHub CLI](https://cli.github.com/) and [Python 3.10 or newer](https://www.python.org/downloads/windows/). Open PowerShell in the folder containing `publish.py` and run these commands.
+
+```powershell
+git --version
+gh --version
+py --version
+py publish.py
+```
+
+Sign in through GitHub if prompted. Enter the repository name, then review the account, destination and file list. Type `PUBLISH` only if you want those files to be public. Press Enter without typing anything at the confirmation prompt to cancel.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| Vercel reports PYTHON_ENTRYPOINT_NOT_FOUND | Set the root to `docs`, select **Other**, leave the build command empty, save and redeploy. |
+| The site returns 404 | Confirm that `index.html` is directly inside the selected deployment folder. |
+| The form loads but does not classify | Verify that the JavaScript files and model are present beside `index.html`. |
+| No workflow runs | Check the workflow paths, Actions permissions and issue ownership. |
+| The publisher shows the wrong account | Cancel before publishing and run `gh auth switch`. |
+| A push fails | Check `git status` and `git remote -v`. Verify the destination before retrying. Avoid force pushes. |
