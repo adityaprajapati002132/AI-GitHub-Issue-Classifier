@@ -1,0 +1,37 @@
+{
+  "eval_repo": "microsoft/vscode",
+  "areas_tuned_for": "YOUR-USERNAME/ai-issue-classifier",
+  "repo": "YOUR-USERNAME/ai-issue-classifier",
+  "areas": {
+    "annotation": "Human data labels, bounding boxes, incorrect timestamps, missing annotations or unclear annotation guidelines.",
+    "data-quality": "Corrupt files, duplicate records, incorrect schemas or failed dataset imports and validation.",
+    "model-training": "Training code, hyperparameters, unstable loss or failures while fitting a model.",
+    "inference": "Prediction requests, model loading, API timeouts, slow responses or excessive memory during prediction.",
+    "evaluation": "Incorrect metrics, benchmark scores, rubric scoring or comparing model outputs against reference answers.",
+    "documentation": "Setup instructions, tutorials, examples or missing explanations in the README.",
+    "other": "Issues outside the listed areas.",
+    "interface": "UI controls, sign-in, layout, browser behavior and navigation."
+  },
+  "types": {
+    "bug": "Something is broken or behaves differently from how it is documented.",
+    "feature": "A request for new capability or an enhancement to existing behaviour.",
+    "question": "The author wants help or clarification, not a change to the product.",
+    "docs": "The documentation is wrong, missing, or unclear.",
+    "chore": "Maintenance: dependencies, refactors, tests, tooling, cleanup."
+  },
+  "severity": [
+    "Cosmetic. Wrong wording, minor visual glitch, nothing is blocked.",
+    "Annoying. Works but awkwardly, or there is an easy workaround.",
+    "Broken. A real feature does not work and the workaround is painful or absent.",
+    "Critical. Data loss, crash on start, security exposure, or nobody can work."
+  ],
+  "truth_labels": {
+    "bug": "bug",
+    "feature-request": "feature",
+    "*question": "question",
+    "*dev-question": "question",
+    "docs-experience": "docs",
+    "engineering": "chore",
+    "debt": "chore"
+  }
+}

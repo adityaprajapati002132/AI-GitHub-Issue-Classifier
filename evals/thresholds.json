@@ -1,0 +1,20 @@
+{
+  "_comment": "Absolute floors are conservative hand-set gates. The baseline is written by `eval --set-baseline` from a real run; after that the suite guards against regression, not against a guess.",
+  "regression_tolerance": 0.05,
+  "triage": {
+    "min_accuracy": 0.55,
+    "min_macro_f1": 0.45,
+    "max_ece": 0.25,
+    "gate": 0.55,
+    "min_coverage_at_gate": 0.5,
+    "min_accuracy_at_gate": 0.7,
+    "max_p95_latency_ms": 3000
+  },
+  "guardrails": {
+    "min_hazard_recall": 0.75,
+    "max_false_positive_rate": 0.25,
+    "min_secret_recall": 1.0,
+    "max_p95_latency_ms": 3000
+  },
+  "baseline": {}
+}

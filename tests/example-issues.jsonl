@@ -1,0 +1,15 @@
+{"number": 1, "title": "Video timestamp shifts on export", "body": "Synthetic test case.", "expected_type": "bug", "source": "synthetic"}
+{"number": 2, "title": "Dataset import crashes with valid CSV", "body": "Synthetic test case.", "expected_type": "bug", "source": "synthetic"}
+{"number": 3, "title": "Training fails when the last batch is small", "body": "Synthetic test case.", "expected_type": "bug", "source": "synthetic"}
+{"number": 4, "title": "Add keyboard shortcuts to approve annotations", "body": "Synthetic test case.", "expected_type": "feature", "source": "synthetic"}
+{"number": 5, "title": "Please support batch prediction for images", "body": "Synthetic test case.", "expected_type": "feature", "source": "synthetic"}
+{"number": 6, "title": "Allow users to compare multiple model scores", "body": "Synthetic test case.", "expected_type": "feature", "source": "synthetic"}
+{"number": 7, "title": "README is missing the first training step", "body": "Synthetic test case.", "expected_type": "docs", "source": "synthetic"}
+{"number": 8, "title": "API documentation has a typo", "body": "Synthetic test case.", "expected_type": "docs", "source": "synthetic"}
+{"number": 9, "title": "Update the examples in the installation guide", "body": "Synthetic test case.", "expected_type": "docs", "source": "synthetic"}
+{"number": 10, "title": "How do I change the benchmark threshold?", "body": "Synthetic test case.", "expected_type": "question", "source": "synthetic"}
+{"number": 11, "title": "Can I export datasets as a CSV file?", "body": "Synthetic test case.", "expected_type": "question", "source": "synthetic"}
+{"number": 12, "title": "Where can I find the prediction logs?", "body": "Synthetic test case.", "expected_type": "question", "source": "synthetic"}
+{"number": 13, "title": "Refactor the label validation helper", "body": "Synthetic test case.", "expected_type": "chore", "source": "synthetic"}
+{"number": 14, "title": "Upgrade the dependency versions", "body": "Synthetic test case.", "expected_type": "chore", "source": "synthetic"}
+{"number": 15, "title": "Remove the unused test fixtures", "body": "Synthetic test case.", "expected_type": "chore", "source": "synthetic"}

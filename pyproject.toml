@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jev-issue-classifier"
+version = "0.1.0"
+description = "GitHub issue classification using Jev, TypeSafe AI's System One model — typed labels with calibrated confidence, applied automatically on issue open."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = [
+    "jev", "typesafe-ai", "system-one", "github-actions",
+    "issue-classification", "classification", "calibration", "evals", "guardrails",
+]
+
+# Runtime deps are deliberately one line long. GitHub access is stdlib urllib,
+# so there is no requests, no PyGithub, and no gh CLI to install in CI.
+dependencies = [
+    "typesafe-sdk==0.7.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "pyyaml>=6.0",        # workflow linting in tests
+]
+
+[project.scripts]
+ghtriage = "ghtriage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "live: needs TYPESAFE_API_KEY and spends tokens (deselected by default)",
+]
+# Everything but `live` runs offline. CI runs the default selection on every
+# push and adds `-m live` only where a key exists: pytest -m live
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+ignore = [
+    "E501",    # line length is handled by the formatter, not the linter
+    "B008",    # argparse defaults in calls are idiomatic here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
