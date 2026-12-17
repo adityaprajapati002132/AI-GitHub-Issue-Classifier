@@ -1,10 +1,32 @@
 # IssueLens | GitHub Issue Classifier
 
-> IssueLens helps maintainers sort incoming GitHub issues and spot reports that need more detail before assigning labels.
+[![Try IssueLens](https://img.shields.io/badge/Try%20IssueLens-Live%20demo-6445D9?style=for-the-badge)](https://ai-git-hub-issue-classifier.vercel.app/) [![Classifier checks](https://github.com/adityaprajapati002132/AI-GitHub-Issue-Classifier/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/adityaprajapati002132/AI-GitHub-Issue-Classifier/actions/workflows/evals.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-![IssueLens walkthrough showing the form, a video timestamp bug and a request for more detail](docs/demo.gif)
+IssueLens reads an English GitHub issue and suggests a label and software area. If the report lacks context, it asks for more detail. The demo runs in your browser without an API key.
 
-**[Try the live demo](https://ai-git-hub-issue-classifier.vercel.app)** · [Windows setup guide](START-HERE.md) · [Model and tests](MODEL.md)
+[Model and evaluation](MODEL.md) · [Setup and deployment](START-HERE.md) · [Training script](tools/train_demo.py)
+
+![IssueLens classifies a timestamp bug and asks for details on an unclear report](docs/demo.gif)
+
+## How it works
+
+1. **Train in Python.** Two scikit-learn pipelines use TF-IDF word and bigram features with logistic regression. One learns issue type from 12,278 synthetic examples. The other learns software area from 152 examples.
+2. **Predict in the browser.** The training script exports the vocabulary, IDF values and model weights to [model.js](docs/model.js). JavaScript scores the title and uses the description for additional context.
+3. **Check the prediction.** A suggestion needs a software topic, a matching intent and a clear lead over the next type. A separate rule checks bug impact.
+
+## Evaluation
+
+The regression suite includes 32 unclear inputs and 15 synthetic issues. These cases helped guide development. Accuracy on independent, real-world issues remains unmeasured. The interface omits confidence percentages because the scores are uncalibrated.
+
+### Reproduce the model
+
+From the repository root with Python 3.12 and Node.js 20 or newer, run the following commands. Training rewrites `docs/model.js`.
+
+```bash
+python -m pip install scikit-learn==1.8.0
+python tools/train_demo.py
+node --test tests/demo.test.cjs
+```
 
 ## Features
 
